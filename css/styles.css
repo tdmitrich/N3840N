@@ -9,8 +9,12 @@
   --accent: #38bdf8;
   --accent-hover: #0284c7;
   --radius: 8px;
+  --primary: #1e293b;
+  --accent: #2563eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --bg: #f8fafc;
 }
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,7 +22,8 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.5;
@@ -167,16 +172,45 @@ header p {
   color: var(--accent);
 }
 result-box.total .label {
-        font-weight: 600;
-        color: #ff9f0a;
+  font-weight: 600;
+  color: #ff9f0a;
   display: block;
   font-size: 0.75rem;
   text-transform: uppercase;
 }
 
 .result-box.total .value {
-
   font-size: 1.8rem;
-        font-weight: 700;
-        color: #30d158;
+  font-weight: 700;
+  color: #30d158;
+}
+
+.result-box.error .value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: red;
+  color: var(--accent);
+}
+
+.status-banner {
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.status-pass {
+  background: #dcfce7;
+  color: var(--success);
+}
+.status-fail {
+  background: #fee2e2;
+  color: var(--danger);
+  text-align: left;
+  font-weight: normal;
+}
+.status-fail ul {
+  margin: 4px 0 0 20px;
+  padding: 0;
 }

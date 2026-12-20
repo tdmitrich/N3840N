@@ -17,9 +17,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("out-operating-weight").textContent =
       `${res.totalWeight} lbs`;
-    document.getElementById("out-cg").textContent = `${res.cg.toFixed(2)} in`;
+    document.getElementById("out-cg").textContent = `${res.cg.toFixed(1)} in`;
+    /*
     document.getElementById("out-cg-limits").textContent =
       `${res.limits.fwd}" to ${res.limits.aft}"`;
+
+    */
+    // banner
+    const banner = document.getElementById("status-banner");
+    if (res.isValid && res.totalWeight > 0) {
+      banner.className = "status-banner status-pass";
+      banner.innerText = "✓ Flight Manifest Within Envelope Limits";
+    } else {
+      banner.className = "status-banner status-fail";
+      banner.innerHTML = `<strong>⚠️ Envelope Violation:</strong><ul>${res.errors.map((e) => `<li>${e}</li>`).join("")}</ul>`;
+    }
   }
 
   elements.forEach((el) => el.addEventListener("input", updateWB));
