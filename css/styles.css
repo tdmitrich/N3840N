@@ -166,3 +166,17 @@ header p {
   font-weight: 700;
   color: var(--accent);
 }
+result-box.total .label {
+        font-weight: 600;
+        color: #ff9f0a;
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.result-box.total .value {
+
+  font-size: 1.8rem;
+        font-weight: 700;
+        color: #30d158;
+}

@@ -6,36 +6,44 @@ N3840N.TakeoffCalculator = (() => {
   const round0 = (n) => Math.round(n);
 
   function calculate(densityAlt, grossWeight, windComponent) {
-    const da = Number(densityAlt);
+    const alt = Number(densityAlt);
     const wt = Number(grossWeight);
     const wind = Number(windComponent); // + for headwind, - for tailwind
+    /*
+          Ground roll claculation
+          (weight/Gross Weight)^2 * 1.12^(alt/1000) * 815
+          Increases ground roll 12% per thousand feet adjusted for weight
+        */
+    // Weight scaling factor calculation
+    const weightFactor = Math.pow(wt / D.MAX_GROSS_WEIGHT, 2);
 
-    const weightPenalty =
-      D.BASE_GROUND_ROLL *
-      ((wt - D.BASE_WEIGHT) / 100) *
-      D.WEIGHT_FACTOR_PER_100LBS;
-    const altPenalty =
-      (D.BASE_GROUND_ROLL + weightPenalty) *
-      (da / 1000) *
-      D.ALT_FACTOR_PER_1000FT;
+    // Density Altitude scaling factor calculation
+    const altitudeFactor = Math.pow(1.12, alt / 1000);
 
-    let rawRoll = D.BASE_GROUND_ROLL + weightPenalty + altPenalty;
+    // Final ground roll math
+    let estimatedRoll = D.BASE_ROLL * weightFactor * altitudeFactor;
+    if (estimatedRoll < 0) estimatedRoll = 0;
 
-    if (wind > 0) {
-      rawRoll *= 1 - (wind / 10) * D.HEADWIND_REDUCTION_PER_10KTS;
-    } else if (wind < 0) {
-      rawRoll *= 1 + (Math.abs(wind) / 10) * D.TAILWIND_PENALTY_PER_10KTS;
+    // Wind adjustment factors
+    if (wind < 0) {
+      // Headwind correction: Decrease ground roll by ~10% for every 4 knots of headwind
+      const headwindKnots = Math.abs(wind);
+      estimatedRoll *= 1 - (headwindKnots / 4) * 0.1;
+    } else if (wind > 0) {
+      // Tailwind correction: Increase ground roll by ~20% for every 3 knots of tailwind
+      estimatedRoll *= 1 + (wind / 3) * 0.2;
     }
 
-    const groundRoll = Math.max(0, round0(rawRoll));
-    const clear50 = round0(groundRoll * D.OBSTACLE_MULTIPLIER);
+    // Standard performance profile calculation to clear a 50-foot obstacle (~1.65x ground roll baseline)
+    let estimatedObstacle = estimatedRoll * 1.65;
+
+    // GPH (200×(1−((Compute Takeoff::B3÷1000)×0.03))×0.5)÷6
+    let takeoffGPH = (200 * (1 - (alt / 1000) * 0.03) * 0.5) / 6;
 
     return {
-      weightPenalty: round0(weightPenalty),
-      altPenalty: round0(altPenalty),
-      groundRoll,
-      clear50,
-      takeoffGph: D.TAKEOFF_GPH,
+      groundRoll: Math.round(estimatedRoll),
+      clear50: Math.round(estimatedObstacle),
+      takeoffGph: takeoffGPH.toFixed(1),
     };
   }
 

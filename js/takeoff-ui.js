@@ -10,10 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const res = N3840N.TakeoffCalculator.calculate(da, wt, wind);
 
-    document.getElementById("out-weight-penalty").textContent =
-      `+${res.weightPenalty} ft`;
-    document.getElementById("out-alt-penalty").textContent =
-      `+${res.altPenalty} ft`;
     document.getElementById("out-clear-50").textContent = `${res.clear50} ft`;
     document.getElementById("out-takeoff-gph").textContent =
       `${res.takeoffGph} GPH`;
