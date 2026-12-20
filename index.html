@@ -16,15 +16,6 @@
       <!-- Tab Navigation -->
       <nav class="tab-bar" role="tablist">
         <button
-          class="tab-btn active"
-          role="tab"
-          aria-selected="true"
-          data-tab="tab-cruise"
-          data-title="Cruise"
-        >
-          Cruise
-        </button>
-        <button
           class="tab-btn"
           role="tab"
           aria-selected="false"
@@ -33,6 +24,7 @@
         >
           Wind
         </button>
+
         <button
           class="tab-btn"
           role="tab"
@@ -42,19 +34,30 @@
         >
           W &amp; B
         </button>
+
         <button
-          class="tab-btn"
+          class="tab-btn active"
           role="tab"
-          aria-selected="false"
+          aria-selected="true"
           data-tab="tab-takeoff"
           data-title="Takeoff Roll"
         >
           Takeoff
         </button>
+
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="tab-cruise"
+          data-title="Cruise"
+        >
+          Cruise
+        </button>
       </nav>
 
       <!-- 1. CRUISE TAB -->
-      <section id="tab-cruise" class="tab-panel active">
+      <section id="tab-cruise" class="tab-panel">
         <div class="form-group">
           <label for="cruise-alt">Density Altitude (ft)</label>
           <input type="number" id="cruise-alt" value="9500" step="100" />
@@ -157,7 +160,7 @@
       </section>
 
       <!-- 4. TAKEOFF ROLL TAB -->
-      <section id="tab-takeoff" class="tab-panel">
+      <section id="tab-takeoff" class="tab-panel active">
         <div class="form-group">
           <label for="takeoff-da">Density Altitude (ft)</label>
           <input type="number" id="takeoff-da" value="7000" step="100" />
